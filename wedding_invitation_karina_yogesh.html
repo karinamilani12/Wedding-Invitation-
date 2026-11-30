@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Wedding Invitation | Karina Milani & Yogesh Goyal</title>
+    
+    <!-- Google Fonts: Royal Serif, Calligraphic Script & Tracked Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-green': '#0F291E',
+                        'royal-green-light': '#163A2B',
+                        'royal-navy': '#0D1B2A',
+                        'royal-ivory': '#F9F5EB',
+                        'royal-parchment': '#F2EBD9',
+                        'antique-gold': '#C5A059',
+                        'burnished-gold': '#D4AF37',
+                        'deep-gold': '#99732B',
+                    },
+                    fontFamily: {
+                        'cinzel': ['"Cinzel Decorative"', 'serif'],
+                        'cormorant': ['"Cormorant Garamond"', 'serif'],
+                        'script': ['"Great Vibes"', 'cursive'],
+                        'montserrat': ['"Montserrat"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #8A641E 0%, #C5A059 35%, #E6C775 55%, #B88A3E 80%, #7A5614 100%)',
+                        'cream-radial': 'radial-gradient(circle at center, #FFFDF9 0%, #F9F5EB 65%, #F0E6D2 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Royal Ornamentation & Animations */
+        body {
+            background-color: #FAF6EE;
+            color: #0F291E;
+            overflow-x: hidden;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Subtle Damask / Warm Cream Linen Pattern Overlay */
+        .royal-texture {
+            background-color: #FAF6EE;
+            background-image: 
+                radial-gradient(rgba(153, 115, 43, 0.11) 1px, transparent 0),
+                radial-gradient(rgba(15, 41, 30, 0.04) 1px, transparent 0);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        .parchment-texture {
+            background-color: #FFFDF8;
+            background-image: radial-gradient(rgba(153, 115, 43, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Rich Burnished Metallic Gold Text Shimmer (High Contrast on Cream) */
+        .gold-foil-text {
+            background: linear-gradient(135deg, #7A5614 0%, #C5A059 35%, #99732B 55%, #D4AF37 75%, #6E4C0E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: goldShimmer 6s linear infinite;
+        }
+
+        @keyframes goldShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Double Royal Frame */
+        .royal-frame {
+            position: relative;
+            border: 1px solid rgba(153, 115, 43, 0.45);
+            box-shadow: 0 18px 45px rgba(15, 41, 30, 0.08), inset 0 0 28px rgba(197, 160, 89, 0.08);
+        }
+        .royal-frame::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(153, 115, 43, 0.28);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Scroll-Triggered Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .draw-line {
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .draw-line.is-visible {
+            width: 100%;
+        }
+
+        /* Scratch Card Container & Canvas */
+        .scratch-wrapper {
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+        .scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            cursor: crosshair;
+            border-radius: 0.75rem;
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+        .scratch-canvas.revealed {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.02);
+        }
+
+        /* Royal Portrait Card Hover Effects */
+        .royal-photo-card {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+        }
+        .royal-photo-card:hover {
+            transform: translateY(-6px) scale(1.015);
+            box-shadow: 0 22px 45px rgba(15, 41, 30, 0.16);
+        }
+        .royal-photo-card img {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .royal-photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2EBD9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B88A3E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8A641E;
+        }
+    </style>
+</head>
+<body class="royal-texture antialiased selection:bg-antique-gold selection:text-royal-ivory">
+
+    <!-- Ambient Gold Dust & Confetti Canvas -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+    <!-- Floating Sticky Royal Header Bar -->
+    <header class="fixed top-0 inset-x-0 z-30 bg-royal-ivory/90 backdrop-blur-md border-b border-deep-gold/25 transition-all duration-300 shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+            <!-- Monogram -->
+            <a href="#top" class="flex items-center gap-2 group">
+                <span class="text-deep-gold text-base sm:text-lg">❖</span>
+                <span class="font-cinzel text-xs sm:text-sm tracking-[0.22em] text-royal-green font-bold uppercase group-hover:text-deep-gold transition-colors">K &amp; Y</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 font-montserrat text-[11px] font-semibold uppercase tracking-[0.18em] text-royal-green/90">
+                <a href="#save-the-date" class="hover:text-deep-gold transition-colors">Save the Date</a>
+                <a href="#our-photos" class="hover:text-deep-gold transition-colors">Our Photos</a>
+                <a href="#celebrations" class="hover:text-deep-gold transition-colors">Celebrations</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <a href="#save-the-date" class="lg:hidden px-2.5 py-1.5 text-[10px] sm:text-xs font-montserrat font-medium uppercase tracking-[0.12em] rounded-full border border-deep-gold/50 bg-white/80 text-royal-green hover:bg-royal-green hover:text-royal-ivory transition-all">
+                    Save Date
+                </a>
+                <a href="#our-photos" class="lg:hidden px-2.5 py-1.5 text-[10px] sm:text-xs font-montserrat font-medium uppercase tracking-[0.12em] rounded-full border border-deep-gold/50 bg-white/80 text-royal-green hover:bg-royal-green hover:text-royal-ivory transition-all">
+                    Photos
+                </a>
+                <a href="#celebrations" class="lg:hidden px-2.5 py-1.5 text-[10px] sm:text-xs font-montserrat font-medium uppercase tracking-[0.12em] rounded-full border border-deep-gold/50 bg-white/80 text-royal-green hover:bg-royal-green hover:text-royal-ivory transition-all">
+                    Events
+                </a>
+
+                <button id="revealAllBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-xs font-montserrat font-medium uppercase tracking-[0.12em] rounded-full border border-deep-gold/60 bg-white/80 text-royal-green hover:bg-royal-green hover:text-royal-ivory transition-all duration-300 shadow-sm">
+                    ✨ Reveal Gold Foil
+                </button>
+
+                <label class="cursor-pointer px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-xs font-montserrat font-semibold uppercase tracking-[0.12em] rounded-full border border-deep-gold bg-royal-parchment text-royal-green hover:bg-deep-gold hover:text-white transition-all duration-300 shadow-sm" title="Select up to 5 couple photos from your device">
+                    <span>🖼️ Load Photos</span>
+                    <input type="file" id="multiPhotoInput" accept="image/*" multiple class="hidden" onchange="loadUserPhotosDirectly(event)" />
+                </label>
+
+                <button id="headerIcsBtn" type="button" class="px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-xs font-montserrat font-semibold uppercase tracking-[0.12em] rounded-full bg-royal-green text-burnished-gold border border-deep-gold hover:bg-deep-gold hover:text-white transition-all duration-300 shadow-sm">
+                    📅 Add to Calendar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Invitation Container -->
+    <main id="top" class="relative z-10 pt-24 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-16 sm:space-y-24">
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: SACRED INVOCATIONS, HERO ARCH & COUPLE UNION   -->
+        <!-- ========================================================= -->
+        <section class="royal-frame bg-cream-radial rounded-2xl p-6 sm:p-12 md:p-16 text-center relative overflow-hidden">
+            <!-- Corner SVG Filigree Flourishes -->
+            <svg class="w-16 h-16 sm:w-24 sm:h-24 text-deep-gold/55 absolute top-3 left-3 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M4 96V24C4 12.9543 12.9543 4 24 4H96" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 88V28C12 19.1634 19.1634 12 28 12H88" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+                <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+                <path d="M24 4C24 15.0457 15.0457 24 4 24" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <svg class="w-16 h-16 sm:w-24 sm:h-24 text-deep-gold/55 absolute top-3 right-3 rotate-90 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M4 96V24C4 12.9543 12.9543 4 24 4H96" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 88V28C12 19.1634 19.1634 12 28 12H88" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+                <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+                <path d="M24 4C24 15.0457 15.0457 24 4 24" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <svg class="w-16 h-16 sm:w-24 sm:h-24 text-deep-gold/55 absolute bottom-3 left-3 -rotate-90 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M4 96V24C4 12.9543 12.9543 4 24 4H96" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 88V28C12 19.1634 19.1634 12 28 12H88" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+                <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+                <path d="M24 4C24 15.0457 15.0457 24 4 24" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <svg class="w-16 h-16 sm:w-24 sm:h-24 text-deep-gold/55 absolute bottom-3 right-3 rotate-180 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M4 96V24C4 12.9543 12.9543 4 24 4H96" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 88V28C12 19.1634 19.1634 12 28 12H88" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+                <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+                <path d="M24 4C24 15.0457 15.0457 24 4 24" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+
+            <!-- Sacred Gold Emblem -->
+            <div class="reveal-up flex flex-col items-center justify-center mb-6">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-deep-gold/45 bg-royal-parchment/80 flex items-center justify-center shadow-[0_6px_20px_rgba(153,115,43,0.18)] mb-5">
+                    <svg class="w-10 h-10 text-deep-gold" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>
+                        <path d="M32 10C36 18 44 20 44 28C44 35 37 39 32 39C27 39 20 35 20 28C20 20 28 18 32 10Z" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M22 44C26 48 38 48 42 44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M26 50C29 52 35 52 38 50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="26" r="2.5" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <!-- Sacred Invocations -->
+                <div class="space-y-1.5">
+                    <p class="font-cinzel text-sm sm:text-base md:text-lg tracking-[0.28em] uppercase gold-foil-text font-bold">
+                        ॥ Shri Ganeshay Namah ॥
+                    </p>
+                    <p class="font-cinzel text-xs sm:text-sm md:text-base tracking-[0.26em] uppercase text-royal-green font-semibold">
+                        ॥ Jai Jhulelal ॥
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ornamental Divider -->
+            <div class="max-w-xs mx-auto my-6 flex items-center justify-center gap-3">
+                <div class="h-[1px] bg-gradient-to-r from-transparent via-deep-gold to-deep-gold draw-line"></div>
+                <span class="text-deep-gold text-sm">✦</span>
+                <div class="h-[1px] bg-gradient-to-l from-transparent via-deep-gold to-deep-gold draw-line"></div>
+            </div>
+
+            <!-- Ancestral Blessings -->
+            <div class="reveal-up max-w-2xl mx-auto space-y-3 my-8">
+                <p class="font-montserrat text-[11px] sm:text-xs uppercase tracking-[0.24em] text-deep-gold font-semibold">
+                    With the heavenly blessings of
+                </p>
+                <h2 class="font-cormorant text-2xl sm:text-3xl md:text-4xl font-semibold text-royal-green tracking-wide leading-snug">
+                    Late. Shri Narayandas Aasandas Milani<br>
+                    <span class="text-deep-gold italic font-normal text-xl sm:text-2xl">and</span><br>
+                    Smt. Devibai Narayandas Milani
+                </h2>
+            </div>
+
+            <!-- Formal Request & Couple Union -->
+            <div class="max-w-4xl mx-auto pt-2 space-y-6">
+                <p class="font-cormorant italic text-xl sm:text-2xl text-royal-navy/90 leading-relaxed">
+                    Request the honor of your presence on the auspicious occasion of the marriage of their grand daughter
+                </p>
+
+                <!-- Main Hero Royal Arch Frame (Directly Displaying 1000457735.jpg, No Popup) -->
+                <div class="max-w-sm sm:max-w-md mx-auto my-6">
+                    <div class="relative rounded-t-[170px] rounded-b-2xl p-2.5 sm:p-3 bg-gradient-to-b from-burnished-gold via-antique-gold to-royal-green shadow-[0_18px_40px_rgba(15,41,30,0.22)]">
+                        <div class="overflow-hidden rounded-t-[160px] rounded-b-xl border-2 border-royal-ivory/90 bg-royal-parchment aspect-[3/4] relative">
+                            <img
+                                data-photo-slot="0"
+                                src="1000457735.jpg"
+                                alt="Karina Milani and Yogesh Goyal"
+                                loading="eager"
+                                class="couple-photo-img w-full h-full object-cover object-top"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F291E/D4AF37?text=Karina+%26+Yogesh';"
+                            />
+                        </div>
+                        <div class="mt-2.5 py-2 px-3 rounded-lg bg-royal-green/95 text-royal-ivory text-center text-xs font-montserrat tracking-[0.18em] uppercase">
+                            <span class="text-burnished-gold">✦ Karina &amp; Yogesh • Two Souls, One Forever ✦</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bride Details (Single Line) -->
+                <div class="py-5 px-4 sm:px-8 rounded-xl bg-royal-parchment/65 border border-deep-gold/30 shadow-sm">
+                    <h1 class="font-script text-4xl sm:text-6xl md:text-7xl gold-foil-text py-2 leading-tight whitespace-nowrap">
+                        Karina Milani
+                    </h1>
+                    <p class="font-montserrat text-xs sm:text-sm uppercase tracking-[0.2em] text-royal-green/90 font-medium mt-1">
+                        D/O Smt. Kanchan and Shri. Lalchand Narayandas Milani
+                    </p>
+                </div>
+
+                <!-- Royal "With" Monogram -->
+                <div class="flex items-center justify-center gap-4 py-1">
+                    <span class="w-12 sm:w-20 h-[1px] bg-deep-gold/50"></span>
+                    <span class="font-cinzel italic text-xl sm:text-2xl text-deep-gold font-semibold tracking-widest">With</span>
+                    <span class="w-12 sm:w-20 h-[1px] bg-deep-gold/50"></span>
+                </div>
+
+                <!-- Groom Details (Single Line) -->
+                <div class="py-5 px-4 sm:px-8 rounded-xl bg-royal-parchment/65 border border-deep-gold/30 shadow-sm">
+                    <h2 class="font-script text-4xl sm:text-6xl md:text-7xl gold-foil-text py-2 leading-tight whitespace-nowrap">
+                        Yogesh Goyal
+                    </h2>
+                    <p class="font-montserrat text-xs sm:text-sm uppercase tracking-[0.2em] text-royal-green/90 font-medium mt-1">
+                        S/O Smt. Chanda And Shri. Prem Narayan Goyal
+                    </p>
+                </div>
+            </div>
+
+            <!-- Scroll Down Prompt -->
+            <div class="reveal-up mt-10 pt-4 flex flex-col items-center justify-center text-deep-gold">
+                <span class="font-montserrat text-[10px] font-medium uppercase tracking-[0.3em] mb-2">Scroll &amp; Scratch Gold Foil Below</span>
+                <div class="w-5 h-8 rounded-full border border-deep-gold/50 flex justify-center p-1">
+                    <div class="w-1 h-2 bg-deep-gold rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: SAVE THE DATE SCRATCH-TO-REVEAL & COUNTDOWN    -->
+        <!-- ========================================================= -->
+        <section id="save-the-date" class="reveal-up space-y-8 scroll-mt-24">
+            <div class="text-center space-y-2">
+                <span class="font-montserrat text-xs font-semibold uppercase tracking-[0.28em] text-deep-gold">Save The Royal Date</span>
+                <h3 class="font-cinzel text-2xl sm:text-3xl md:text-4xl text-royal-green font-bold">The Auspicious Union</h3>
+                <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/85">
+                    Gently rub the brushed gold foil below with your finger or cursor to unveil our wedding date &amp; destination
+                </p>
+            </div>
+
+            <!-- Interactive Gold-Foil Scratch Card (Exclusively 24th Jan 2027 & Sambhaji Nagar) -->
+            <div class="max-w-2xl mx-auto">
+                <div class="scratch-wrapper rounded-xl royal-frame parchment-texture p-8 sm:p-10 text-center text-royal-green shadow-xl min-h-[230px] flex flex-col items-center justify-center" data-scratch-id="grand-date">
+                    <!-- Revealed Royal Content Underneath -->
+                    <div class="space-y-3 relative z-10">
+                        <p class="font-montserrat text-xs uppercase tracking-[0.25em] text-deep-gold font-semibold">
+                            Save The Date
+                        </p>
+                        <h4 class="font-cinzel text-2xl sm:text-4xl font-bold text-royal-green tracking-wide">
+                            24th Jan 2027
+                        </h4>
+                        <div class="w-24 h-[1px] bg-deep-gold/50 mx-auto my-2"></div>
+                        <p class="font-cormorant text-xl sm:text-2xl font-semibold text-royal-navy">
+                            Hotel Ashoka Resort, Ellora, Chh. Sambhaji Nagar
+                        </p>
+                        <div class="pt-1">
+                            <a href="https://maps.app.goo.gl/CSfoXrYa1wqhvuKh8?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-montserrat font-semibold uppercase tracking-[0.15em] text-deep-gold hover:text-royal-green underline underline-offset-4">
+                                View Venue on Google Maps ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Gold Foil Canvas -->
+                    <canvas class="scratch-canvas" data-label="SCRATCH GOLD FOIL TO REVEAL" data-sublabel="SAVE THE DATE"></canvas>
+                </div>
+            </div>
+
+            <!-- Live Countdown Timer to 24th Jan 2027 -->
+            <div class="max-w-2xl mx-auto pt-2">
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+                    <div class="rounded-xl royal-frame parchment-texture py-3 sm:py-4 px-2">
+                        <span id="cd-days" class="block font-cinzel text-2xl sm:text-3xl font-bold text-royal-green">00</span>
+                        <span class="font-montserrat text-[10px] sm:text-xs uppercase tracking-[0.18em] text-deep-gold font-semibold">Days</span>
+                    </div>
+                    <div class="rounded-xl royal-frame parchment-texture py-3 sm:py-4 px-2">
+                        <span id="cd-hours" class="block font-cinzel text-2xl sm:text-3xl font-bold text-royal-green">00</span>
+                        <span class="font-montserrat text-[10px] sm:text-xs uppercase tracking-[0.18em] text-deep-gold font-semibold">Hours</span>
+                    </div>
+                    <div class="rounded-xl royal-frame parchment-texture py-3 sm:py-4 px-2">
+                        <span id="cd-minutes" class="block font-cinzel text-2xl sm:text-3xl font-bold text-royal-green">00</span>
+                        <span class="font-montserrat text-[10px] sm:text-xs uppercase tracking-[0.18em] text-deep-gold font-semibold">Mins</span>
+                    </div>
+                    <div class="rounded-xl royal-frame parchment-texture py-3 sm:py-4 px-2">
+                        <span id="cd-seconds" class="block font-cinzel text-2xl sm:text-3xl font-bold text-royal-green">00</span>
+                        <span class="font-montserrat text-[10px] sm:text-xs uppercase tracking-[0.18em] text-deep-gold font-semibold">Secs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: OUR STORY & CHERISHED MOMENTS GALLERY          -->
+        <!-- ========================================================= -->
+        <section class="space-y-12">
+            <div class="reveal-up text-center space-y-3 max-w-2xl mx-auto">
+                <span class="font-montserrat text-xs font-semibold uppercase tracking-[0.28em] text-deep-gold">Written in the Stars</span>
+                <h3 class="font-cinzel text-2xl sm:text-3xl md:text-4xl text-royal-green font-bold">Our Story &amp; Moments</h3>
+                <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/90 leading-relaxed">
+                    “What began with an effortless smile and endless conversations soon blossomed into our favorite place to call home. Two personalities, one rhythm, and a promise to walk hand in hand through every season of life.”
+                </p>
+            </div>
+
+            <!-- Interactive Story Chapter Tabs -->
+            <div class="reveal-up max-w-3xl mx-auto royal-frame parchment-texture rounded-2xl p-6 sm:p-8 text-center space-y-5">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="storyTabs">
+                    <button type="button" onclick="selectStoryChapter(0)" class="story-tab active px-4 py-2 rounded-full font-montserrat text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] bg-royal-green text-burnished-gold border border-burnished-gold/60 transition-all">
+                        I. How We Met
+                    </button>
+                    <button type="button" onclick="selectStoryChapter(1)" class="story-tab px-4 py-2 rounded-full font-montserrat text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] bg-royal-parchment text-royal-green border border-deep-gold/40 hover:border-deep-gold transition-all">
+                        II. The Sunset Question
+                    </button>
+                    <button type="button" onclick="selectStoryChapter(2)" class="story-tab px-4 py-2 rounded-full font-montserrat text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] bg-royal-parchment text-royal-green border border-deep-gold/40 hover:border-deep-gold transition-all">
+                        III. Forever Begins
+                    </button>
+                </div>
+
+                <div id="storyContent" class="max-w-xl mx-auto min-h-[96px] flex flex-col items-center justify-center space-y-2 transition-all duration-300">
+                    <h4 id="story-chapter-title" class="font-cinzel text-xl sm:text-2xl text-royal-green font-bold">Where Two Worlds Gently Collided</h4>
+                    <p id="story-chapter-text" class="font-cormorant italic text-lg sm:text-xl text-royal-navy/90 leading-relaxed">
+                        “What began with an effortless conversation and shared laughter soon turned into our favorite place to be—where every ordinary evening felt like home.”
+                    </p>
+                </div>
+
+                <!-- Interactive Shower Blessings & Love Gold Confetti Button -->
+                <div class="pt-1">
+                    <button type="button" id="showerBlessingsBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-royal-parchment border border-deep-gold text-royal-green font-montserrat text-xs font-semibold uppercase tracking-[0.18em] hover:bg-royal-green hover:text-burnished-gold transition-all duration-300 shadow-sm">
+                        <span>💛 Shower Blessings &amp; Love</span>
+                        <span id="blessingCount" class="px-2 py-0.5 rounded-full bg-deep-gold/20 text-[11px]">108</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Direct 2-Column Royal Photo Gallery (Zero Popup Modals) -->
+            <div id="our-photos" class="space-y-6 scroll-mt-24">
+                <div class="reveal-up text-center space-y-2">
+                    <span class="font-montserrat text-xs font-semibold uppercase tracking-[0.28em] text-deep-gold">Captured Memories</span>
+                    <h3 class="font-cinzel text-3xl sm:text-4xl text-royal-green font-bold">Our Cherished Moments</h3>
+                    <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/85">
+                        Every frame holds a piece of our journey together
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- Photo 1: Sunset Beach Proposal (1000457734.jpg) -->
+                    <figure class="reveal-up royal-photo-card royal-frame parchment-texture rounded-2xl p-3 sm:p-4 shadow-xl">
+                        <div class="overflow-hidden rounded-xl border-2 border-deep-gold/45 aspect-[3/4] bg-royal-parchment">
+                            <img
+                                data-photo-slot="1"
+                                src="1000457734.jpg"
+                                alt="Karina and Yogesh Sunset Beach Proposal"
+                                loading="eager"
+                                class="couple-photo-img w-full h-full object-cover object-top"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F291E/D4AF37?text=The+Sunset+Proposal';"
+                            />
+                        </div>
+                        <figcaption class="pt-4 pb-1 px-2 text-center space-y-1">
+                            <span class="font-montserrat text-[10px] font-semibold uppercase tracking-[0.2em] text-deep-gold">The Sunset Question</span>
+                            <p class="font-cinzel text-base sm:text-lg font-bold text-royal-green">By the Sea at Sunset</p>
+                            <p class="font-cormorant italic text-lg text-royal-navy/85">“Under a golden sky and glowing lights, forever became our easiest yes.”</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Photo 2: Candlelight & Roses Evening (1000457737.jpg) -->
+                    <figure class="reveal-up royal-photo-card royal-frame parchment-texture rounded-2xl p-3 sm:p-4 shadow-xl">
+                        <div class="overflow-hidden rounded-xl border-2 border-deep-gold/45 aspect-[3/4] bg-royal-parchment">
+                            <img
+                                data-photo-slot="2"
+                                src="1000457737.jpg"
+                                alt="Karina and Yogesh Candlelight Roses Evening"
+                                loading="eager"
+                                class="couple-photo-img w-full h-full object-cover object-top"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F291E/D4AF37?text=Candlelight+%26+Roses';"
+                            />
+                        </div>
+                        <figcaption class="pt-4 pb-1 px-2 text-center space-y-1">
+                            <span class="font-montserrat text-[10px] font-semibold uppercase tracking-[0.2em] text-deep-gold">Starlit Promise</span>
+                            <p class="font-cinzel text-base sm:text-lg font-bold text-royal-green">Candlelight &amp; Roses</p>
+                            <p class="font-cormorant italic text-lg text-royal-navy/85">“In a room full of stars, our eyes only ever search for each other.”</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Photo 3: Festive Marigold Portrait (1000457733.jpg) -->
+                    <figure class="reveal-up royal-photo-card royal-frame parchment-texture rounded-2xl p-3 sm:p-4 shadow-xl">
+                        <div class="overflow-hidden rounded-xl border-2 border-deep-gold/45 aspect-[3/4] bg-royal-parchment">
+                            <img
+                                data-photo-slot="3"
+                                src="1000457733.jpg"
+                                alt="Karina and Yogesh in Yellow Festive Attire"
+                                loading="eager"
+                                class="couple-photo-img w-full h-full object-cover object-top"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F291E/D4AF37?text=Festive+Sunshine';"
+                            />
+                        </div>
+                        <figcaption class="pt-4 pb-1 px-2 text-center space-y-1">
+                            <span class="font-montserrat text-[10px] font-semibold uppercase tracking-[0.2em] text-deep-gold">Joy &amp; Tradition</span>
+                            <p class="font-cinzel text-base sm:text-lg font-bold text-royal-green">Festive Sunshine</p>
+                            <p class="font-cormorant italic text-lg text-royal-navy/85">“Wrapped in warmth, traditions, and smiles that brighten every season.”</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Photo 4: Evening Together Portrait (1000457736.jpg) -->
+                    <figure class="reveal-up royal-photo-card royal-frame parchment-texture rounded-2xl p-3 sm:p-4 shadow-xl">
+                        <div class="overflow-hidden rounded-xl border-2 border-deep-gold/45 aspect-[3/4] bg-royal-parchment">
+                            <img
+                                data-photo-slot="4"
+                                src="1000457736.jpg"
+                                alt="Karina and Yogesh Evening Portrait"
+                                loading="eager"
+                                class="couple-photo-img w-full h-full object-cover object-top"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F291E/D4AF37?text=Better+Together';"
+                            />
+                        </div>
+                        <figcaption class="pt-4 pb-1 px-2 text-center space-y-1">
+                            <span class="font-montserrat text-[10px] font-semibold uppercase tracking-[0.2em] text-deep-gold">Soulmates</span>
+                            <p class="font-cinzel text-base sm:text-lg font-bold text-royal-green">Better Together</p>
+                            <p class="font-cormorant italic text-lg text-royal-navy/85">“Best friends first, soulmates always—walking into our next chapter.”</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: WEDDING CELEBRATIONS TIMELINE (DATE-FOCUSED)   -->
+        <!-- ========================================================= -->
+        <section id="celebrations" class="space-y-12 scroll-mt-24">
+            <div class="reveal-up text-center space-y-3 max-w-2xl mx-auto">
+                <span class="font-montserrat text-xs font-semibold uppercase tracking-[0.28em] text-deep-gold">Ceremonies &amp; Celebrations</span>
+                <h3 class="font-cinzel text-3xl sm:text-4xl text-royal-green font-bold">The Royal Itinerary</h3>
+                <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/85">
+                    A celebration of sacred rituals, joyous traditions, music &amp; togetherness
+                </p>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="relative space-y-10 sm:space-y-12">
+                <!-- Center Vertical Gold Line (Desktop) -->
+                <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-[1px] bg-gradient-to-b from-transparent via-deep-gold/60 to-transparent -translate-x-1/2"></div>
+
+                <!-- EVENT 1: Mata ki Chowki -->
+                <div class="reveal-up relative md:grid md:grid-cols-2 md:gap-10 items-center">
+                    <div class="hidden md:flex justify-end pr-6">
+                        <div class="text-right space-y-1">
+                            <span class="inline-block px-3 py-1 rounded-full bg-royal-parchment border border-deep-gold/45 font-montserrat text-xs font-semibold uppercase tracking-[0.2em] text-deep-gold">
+                                22nd Jan 2027
+                            </span>
+                            <p class="font-cinzel text-lg text-royal-green font-semibold">Day One • Sacred Prelude</p>
+                        </div>
+                    </div>
+                    <!-- Center Node -->
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-royal-ivory border-2 border-deep-gold items-center justify-center shadow-[0_0_12px_rgba(197,160,89,0.5)]">
+                        <div class="w-2 h-2 rounded-full bg-royal-green"></div>
+                    </div>
+                    <!-- Event Card -->
+                    <div class="royal-frame parchment-texture rounded-2xl p-6 sm:p-8 text-royal-green shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3.5 py-1 rounded-full bg-royal-green text-burnished-gold font-montserrat text-xs font-semibold uppercase tracking-[0.2em]">
+                                22nd Jan 2027
+                            </span>
+                        </div>
+                        <h4 class="font-cinzel text-2xl sm:text-3xl font-bold text-royal-green mb-2">
+                            Mata ki Chowki
+                        </h4>
+                        <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/90 mb-5">
+                            “Beginning our celebrations with blessings, devotion and divine grace.”
+                        </p>
+
+                        <!-- Event Time & Venue Details -->
+                        <div class="rounded-xl border border-deep-gold/40 bg-royal-parchment/85 p-4 sm:p-5 text-center space-y-1.5">
+                            <p class="font-montserrat text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-royal-green">
+                                ⏰ Time: 7PM onwards
+                            </p>
+                            <p class="font-cormorant text-lg sm:text-xl font-bold text-royal-navy">
+                                📍 Venue: At Residence (Basanti Mill, Chalisgaon)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EVENT 2: Rings and Rhythm -->
+                <div class="reveal-up relative md:grid md:grid-cols-2 md:gap-10 items-center">
+                    <!-- Event Card (Left on Desktop) -->
+                    <div class="royal-frame parchment-texture rounded-2xl p-6 sm:p-8 text-royal-green shadow-2xl md:order-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3.5 py-1 rounded-full bg-royal-green text-burnished-gold font-montserrat text-xs font-semibold uppercase tracking-[0.2em]">
+                                23rd Jan 2027
+                            </span>
+                        </div>
+                        <h4 class="font-cinzel text-2xl sm:text-3xl font-bold text-royal-green mb-2">
+                            Rings and Rhythm
+                        </h4>
+                        <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/90 mb-5">
+                            “A promise of forever, followed by a night of music, dance and celebration.”
+                        </p>
+
+                        <!-- Event Time & Venue Details -->
+                        <div class="rounded-xl border border-deep-gold/40 bg-royal-parchment/85 p-4 sm:p-5 text-center space-y-1.5">
+                            <p class="font-montserrat text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-royal-green">
+                                ⏰ Time: 6PM onwards
+                            </p>
+                            <p class="font-cormorant text-lg sm:text-xl font-bold text-royal-navy">
+                                📍 Venue: Hotel Ashoka Resort, Ellora, Chh. Sambhaji Nagar
+                            </p>
+                            <div class="pt-1">
+                                <a href="https://maps.app.goo.gl/CSfoXrYa1wqhvuKh8?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-montserrat font-semibold uppercase tracking-[0.15em] text-deep-gold hover:text-royal-green underline underline-offset-4">
+                                    View on Google Maps ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Center Node -->
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-royal-green border-2 border-burnished-gold items-center justify-center shadow-[0_0_12px_#D4AF37]">
+                        <div class="w-2 h-2 rounded-full bg-burnished-gold"></div>
+                    </div>
+                    <div class="hidden md:flex justify-start pl-6 md:order-2">
+                        <div class="text-left space-y-1">
+                            <span class="inline-block px-3 py-1 rounded-full bg-royal-parchment border border-deep-gold/45 font-montserrat text-xs font-semibold uppercase tracking-[0.2em] text-deep-gold">
+                                23rd Jan 2027
+                            </span>
+                            <p class="font-cinzel text-lg text-royal-green font-semibold">Day Two • Engagement &amp; Sangeet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EVENT 3: Tel Bukki -->
+                <div class="reveal-up relative md:grid md:grid-cols-2 md:gap-10 items-center">
+                    <div class="hidden md:flex justify-end pr-6">
+                        <div class="text-right space-y-1">
+                            <span class="inline-block px-3 py-1 rounded-full bg-royal-parchment border border-deep-gold/45 font-montserrat text-xs font-semibold uppercase tracking-[0.2em] text-deep-gold">
+                                23rd Jan 2027
+                            </span>
+                            <p class="font-cinzel text-lg text-royal-green font-semibold">Day Two • Midnight Ritual</p>
+                        </div>
+                    </div>
+                    <!-- Center Node -->
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-royal-ivory border-2 border-deep-gold items-center justify-center shadow-[0_0_12px_rgba(197,160,89,0.5)]">
+                        <div class="w-2 h-2 rounded-full bg-royal-green"></div>
+                    </div>
+                    <!-- Event Card -->
+                    <div class="royal-frame parchment-texture rounded-2xl p-6 sm:p-8 text-royal-green shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3.5 py-1 rounded-full bg-royal-green text-burnished-gold font-montserrat text-xs font-semibold uppercase tracking-[0.2em]">
+                                23rd Jan 2027
+                            </span>
+                        </div>
+                        <h4 class="font-cinzel text-2xl sm:text-3xl font-bold text-royal-green mb-2">
+                            Tel Bukki
+                        </h4>
+                        <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/90 mb-5">
+                            “Keeping traditions alive with love and laughter”
+                        </p>
+
+                        <!-- Event Time & Venue Details -->
+                        <div class="rounded-xl border border-deep-gold/40 bg-royal-parchment/85 p-4 sm:p-5 text-center space-y-1.5">
+                            <p class="font-montserrat text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-royal-green">
+                                ⏰ Time: 11:45PM
+                            </p>
+                            <p class="font-cormorant text-lg sm:text-xl font-bold text-royal-navy">
+                                📍 Venue: Hotel Ashoka Resort, Ellora, Chh. Sambhaji Nagar
+                            </p>
+                            <div class="pt-1">
+                                <a href="https://maps.app.goo.gl/CSfoXrYa1wqhvuKh8?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-montserrat font-semibold uppercase tracking-[0.15em] text-deep-gold hover:text-royal-green underline underline-offset-4">
+                                    View on Google Maps ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EVENT 4: The Wedding Vows -->
+                <div class="reveal-up relative md:grid md:grid-cols-2 md:gap-10 items-center">
+                    <!-- Event Card (Left on Desktop) -->
+                    <div class="royal-frame parchment-texture rounded-2xl p-6 sm:p-8 text-royal-green shadow-2xl md:order-1 border-2 border-burnished-gold">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3.5 py-1 rounded-full bg-royal-green text-burnished-gold font-montserrat text-xs font-semibold uppercase tracking-[0.2em]">
+                                24th Jan 2027
+                            </span>
+                        </div>
+                        <h4 class="font-cinzel text-2xl sm:text-3xl font-bold text-royal-green mb-2">
+                            The Wedding Vows
+                        </h4>
+                        <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/90 mb-5">
+                            “Two hearts, two families and one beautiful forever begin here.”
+                        </p>
+
+                        <!-- Event Time & Venue Details -->
+                        <div class="rounded-xl border border-deep-gold/40 bg-royal-parchment/85 p-4 sm:p-5 text-center space-y-1.5">
+                            <p class="font-montserrat text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-royal-green">
+                                ⏰ Time: 2PM onwards
+                            </p>
+                            <p class="font-cormorant text-lg sm:text-xl font-bold text-royal-navy">
+                                📍 Venue: Hotel Ashoka Resort, Ellora, Chh. Sambhaji Nagar
+                            </p>
+                            <div class="pt-1">
+                                <a href="https://maps.app.goo.gl/CSfoXrYa1wqhvuKh8?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-montserrat font-semibold uppercase tracking-[0.15em] text-deep-gold hover:text-royal-green underline underline-offset-4">
+                                    View on Google Maps ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Center Node -->
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-burnished-gold border-2 border-royal-green items-center justify-center shadow-[0_0_16px_rgba(197,160,89,0.65)]">
+                        <div class="w-2.5 h-2.5 rounded-full bg-royal-green"></div>
+                    </div>
+                    <div class="hidden md:flex justify-start pl-6 md:order-2">
+                        <div class="text-left space-y-1">
+                            <span class="inline-block px-3 py-1 rounded-full bg-royal-green text-burnished-gold font-semibold font-montserrat text-xs uppercase tracking-[0.2em]">
+                                24th Jan 2027
+                            </span>
+                            <p class="font-cinzel text-lg text-deep-gold font-bold">Day Three • Sacred Pheras</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EVENT 5: The Forever Party -->
+                <div class="reveal-up relative md:grid md:grid-cols-2 md:gap-10 items-center">
+                    <div class="hidden md:flex justify-end pr-6">
+                        <div class="text-right space-y-1">
+                            <span class="inline-block px-3 py-1 rounded-full bg-royal-parchment border border-deep-gold/45 font-montserrat text-xs font-semibold uppercase tracking-[0.2em] text-deep-gold">
+                                24th Jan 2027
+                            </span>
+                            <p class="font-cinzel text-lg text-royal-green font-semibold">Day Three • Grand Reception</p>
+                        </div>
+                    </div>
+                    <!-- Center Node -->
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-royal-ivory border-2 border-deep-gold items-center justify-center shadow-[0_0_12px_rgba(197,160,89,0.5)]">
+                        <div class="w-2 h-2 rounded-full bg-royal-green"></div>
+                    </div>
+                    <!-- Event Card -->
+                    <div class="royal-frame parchment-texture rounded-2xl p-6 sm:p-8 text-royal-green shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3.5 py-1 rounded-full bg-royal-green text-burnished-gold font-montserrat text-xs font-semibold uppercase tracking-[0.2em]">
+                                24th Jan 2027
+                            </span>
+                        </div>
+                        <h4 class="font-cinzel text-2xl sm:text-3xl font-bold text-royal-green mb-2">
+                            The Forever Party
+                        </h4>
+                        <p class="font-cormorant italic text-lg sm:text-xl text-royal-navy/90 mb-5">
+                            “The celebrations continue as we toast to a lifetime of togetherness.”
+                        </p>
+
+                        <!-- Event Time & Venue Details -->
+                        <div class="rounded-xl border border-deep-gold/40 bg-royal-parchment/85 p-4 sm:p-5 text-center space-y-1.5">
+                            <p class="font-montserrat text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-royal-green">
+                                ⏰ Time: 8:30 PM onwards
+                            </p>
+                            <p class="font-cormorant text-lg sm:text-xl font-bold text-royal-navy">
+                                📍 Venue: Hotel Ashoka Resort, Ellora, Chh. Sambhaji Nagar
+                            </p>
+                            <div class="pt-1">
+                                <a href="https://maps.app.goo.gl/CSfoXrYa1wqhvuKh8?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-montserrat font-semibold uppercase tracking-[0.15em] text-deep-gold hover:text-royal-green underline underline-offset-4">
+                                    View on Google Maps ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5: WEDDING DESTINATION & MILANI FAMILY SIGN-OFF   -->
+        <!-- ========================================================= -->
+        <section class="reveal-up royal-frame bg-cream-radial rounded-2xl p-8 sm:p-12 md:p-16 text-center space-y-8 relative overflow-hidden">
+            <div class="space-y-2">
+                <span class="font-montserrat text-xs font-semibold uppercase tracking-[0.28em] text-deep-gold">Wedding Destination</span>
+                <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-royal-green">Hotel Ashoka Resort</h3>
+                <p class="font-cormorant text-xl sm:text-2xl text-royal-navy/90">
+                    Ellora, Chh. Sambhaji Nagar, Maharashtra
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <a href="https://maps.app.goo.gl/CSfoXrYa1wqhvuKh8?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-royal-green text-burnished-gold border border-deep-gold font-montserrat text-xs font-semibold uppercase tracking-[0.18em] hover:bg-deep-gold hover:text-white transition-all duration-300 shadow-md">
+                    <span>📍 Open in Google Maps</span>
+                </a>
+                <button id="footerIcsBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-royal-parchment text-royal-green border border-deep-gold font-montserrat text-xs font-semibold uppercase tracking-[0.18em] hover:bg-royal-green hover:text-royal-ivory transition-all duration-300 shadow-sm">
+                    <span>📅 Add to Calendar</span>
+                </button>
+            </div>
+
+            <div class="max-w-xs mx-auto flex items-center justify-center gap-3 pt-2">
+                <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-deep-gold to-deep-gold"></div>
+                <span class="text-deep-gold text-sm">✦</span>
+                <div class="h-[1px] w-full bg-gradient-to-l from-transparent via-deep-gold to-deep-gold"></div>
+            </div>
+
+            <div class="space-y-2 pt-2">
+                <p class="font-cormorant italic text-xl sm:text-2xl text-royal-navy/85">
+                    With Love and Blessings
+                </p>
+                <h4 class="font-cinzel text-2xl sm:text-3xl font-bold gold-foil-text tracking-wider">
+                    Milani Family
+                </h4>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div id="toastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-royal-green border border-burnished-gold text-royal-ivory font-montserrat text-xs tracking-[0.15em] uppercase shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+        Calendar Invitation Downloaded
+    </div>
+
+    <script>
+        /**
+         * Royal Wedding Invitation Interactive Controller
+         * Handles:
+         * 1. Interactive Love Story Chapters & Local Photo Loader (5 slots)
+         * 2. Ambient Floating Gold Dust & Celebratory Gold Confetti
+         * 3. HTML5 Canvas Metallic Gold-Foil Scratch Card (Touch + Mouse)
+         * 4. Scroll-Triggered Reveal Animations & Live Countdown to 24th Jan 2027
+         * 5. .ics Calendar File Generator
+         */
+
+        // =========================================================
+        // 1. INTERACTIVE LOVE STORY CHAPTERS & DIRECT PHOTO LOADER
+        // =========================================================
+        const storyChapters = [
+            {
+                title: 'Where Two Worlds Gently Collided',
+                text: '“What began with an effortless conversation and shared laughter soon turned into our favorite place to be—where every ordinary evening felt like home.”'
+            },
+            {
+                title: 'A Sunset Promise By The Ocean',
+                text: '“Surrounded by warm golden waves, glowing lights, and a bouquet of roses, one question turned our beautiful journey into a lifelong vow.”'
+            },
+            {
+                title: 'Two Families, One Celebration',
+                text: '“With the blessings of our elders and the love of everyone dear to us, we cannot wait to celebrate the beginning of our forever with you.”'
+            }
+        ];
+
+        function selectStoryChapter(index) {
+            const chapter = storyChapters[index];
+            if (!chapter) return;
+
+            const titleEl = document.getElementById('story-chapter-title');
+            const textEl = document.getElementById('story-chapter-text');
+            if (titleEl) titleEl.textContent = chapter.title;
+            if (textEl) textEl.textContent = chapter.text;
+
+            document.querySelectorAll('.story-tab').forEach((tab, idx) => {
+                if (idx === index) {
+                    tab.classList.add('active', 'bg-royal-green', 'text-burnished-gold', 'border-deep-gold');
+                    tab.classList.remove('bg-royal-parchment', 'text-royal-green', 'border-deep-gold/40');
+                } else {
+                    tab.classList.remove('active', 'bg-royal-green', 'text-burnished-gold', 'border-deep-gold');
+                    tab.classList.add('bg-royal-parchment', 'text-royal-green', 'border-deep-gold/40');
+                }
+            });
+        }
+
+        function loadUserPhotosDirectly(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+            const slots = document.querySelectorAll('.couple-photo-img');
+            files.slice(0, slots.length).forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    if (slots[idx]) {
+                        slots[idx].src = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+            showToast(`📸 Loaded ${Math.min(files.length, slots.length)} Couple Photo(s)!`);
+        }
+
+        // =========================================================
+        // 2. AMBIENT GOLD DUST & CELEBRATION CONFETTI SYSTEM
+        // =========================================================
+        const ambientCanvas = document.getElementById('ambientCanvas');
+        const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+        let particles = [];
+        let bursts = [];
+
+        function resizeAmbientCanvas() {
+            if (!ambientCanvas) return;
+            ambientCanvas.width = window.innerWidth;
+            ambientCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeAmbientCanvas);
+        resizeAmbientCanvas();
+
+        if (ambientCanvas) {
+            for (let i = 0; i < 42; i++) {
+                particles.push({
+                    x: Math.random() * ambientCanvas.width,
+                    y: Math.random() * ambientCanvas.height,
+                    r: Math.random() * 2 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -Math.random() * 0.35 - 0.1,
+                    alpha: Math.random() * 0.55 + 0.15,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function triggerGoldBurst(clientX, clientY) {
+            const colors = ['#D4AF37', '#F3E5AB', '#C5A059', '#FFF2CC', '#99732B'];
+            for (let i = 0; i < 55; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+                bursts.push({
+                    x: clientX,
+                    y: clientY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    size: Math.random() * 5 + 2.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 10
+                });
+            }
+        }
+
+        function animateAmbient() {
+            if (!ambientCtx || !ambientCanvas) return;
+            ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+
+            // Render floating gold dust
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.phase += 0.02;
+                if (p.y < -10) p.y = ambientCanvas.height + 10;
+                if (p.x < -10) p.x = ambientCanvas.width + 10;
+                if (p.x > ambientCanvas.width + 10) p.x = -10;
+
+                const twinkle = p.alpha * (0.7 + 0.3 * Math.sin(p.phase));
+                ambientCtx.beginPath();
+                ambientCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ambientCtx.fillStyle = `rgba(212, 175, 55, ${twinkle})`;
+                ambientCtx.fill();
+            });
+
+            // Render gold foil confetti bursts
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const b = bursts[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += 0.12;
+                b.vx *= 0.98;
+                b.alpha -= 0.016;
+                b.rotation += b.vRot;
+
+                if (b.alpha <= 0) {
+                    bursts.splice(i, 1);
+                    continue;
+                }
+
+                ambientCtx.save();
+                ambientCtx.translate(b.x, b.y);
+                ambientCtx.rotate((b.rotation * Math.PI) / 180);
+                ambientCtx.globalAlpha = b.alpha;
+                ambientCtx.fillStyle = b.color;
+                ambientCtx.fillRect(-b.size / 2, -b.size / 2, b.size, b.size * 0.6);
+                ambientCtx.restore();
+            }
+
+            requestAnimationFrame(animateAmbient);
+        }
+
+        // =========================================================
+        // 3. INTERACTIVE GOLD-FOIL SCRATCH-TO-REVEAL ENGINE
+        // =========================================================
+        const scratchInstances = [];
+
+        class GoldScratchCard {
+            constructor(wrapper) {
+                this.wrapper = wrapper;
+                this.canvas = wrapper.querySelector('.scratch-canvas');
+                this.ctx = this.canvas ? this.canvas.getContext('2d', { willReadFrequently: true }) : null;
+                this.label = this.canvas ? (this.canvas.dataset.label || 'SCRATCH TO REVEAL') : 'SCRATCH TO REVEAL';
+                this.sublabel = this.canvas ? (this.canvas.dataset.sublabel || '') : '';
+                this.isDrawing = false;
+                this.isRevealed = false;
+                this.strokeCount = 0;
+
+                if (this.canvas && this.ctx) {
+                    this.initCanvas();
+                    this.bindEvents();
+                }
+            }
+
+            initCanvas() {
+                if (this.isRevealed || !this.canvas || !this.ctx) return;
+                const rect = this.wrapper.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                this.width = rect.width || 320;
+                this.height = rect.height || 220;
+
+                this.canvas.width = this.width * dpr;
+                this.canvas.height = this.height * dpr;
+                this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+                this.ctx.scale(dpr, dpr);
+
+                this.paintGoldFoil();
+            }
+
+            paintGoldFoil() {
+                const w = this.width;
+                const h = this.height;
+
+                // Rich metallic brushed gold gradient
+                const grad = this.ctx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, '#9E782F');
+                grad.addColorStop(0.25, '#D4AF37');
+                grad.addColorStop(0.5, '#F4E3A1');
+                grad.addColorStop(0.75, '#C5A059');
+                grad.addColorStop(1, '#8C6723');
+
+                this.ctx.globalCompositeOperation = 'source-over';
+                this.ctx.fillStyle = grad;
+                this.ctx.fillRect(0, 0, w, h);
+
+                // Subtle brushed metallic grain lines
+                this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+                this.ctx.lineWidth = 1;
+                for (let y = 0; y < h; y += 3) {
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(0, y);
+                    this.ctx.lineTo(w, y);
+                    this.ctx.stroke();
+                }
+
+                // Inner royal border on the foil
+                this.ctx.strokeStyle = 'rgba(15, 41, 30, 0.45)';
+                this.ctx.lineWidth = 1.5;
+                this.ctx.strokeRect(8, 8, Math.max(0, w - 16), Math.max(0, h - 16));
+
+                // Embossed Call-to-Action Text on Foil
+                this.ctx.fillStyle = '#0F291E';
+                this.ctx.textAlign = 'center';
+                this.ctx.textBaseline = 'middle';
+
+                if (this.sublabel) {
+                    this.ctx.font = '600 10px "Montserrat", sans-serif';
+                    this.ctx.fillText(this.sublabel, w / 2, h / 2 - 14);
+                }
+
+                this.ctx.font = '700 13px "Cinzel Decorative", serif';
+                this.ctx.fillText(`✦ ${this.label} ✦`, w / 2, h / 2 + (this.sublabel ? 8 : 0));
+            }
+
+            getPos(e) {
+                const rect = this.canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top,
+                    clientX,
+                    clientY
+                };
+            }
+
+            scratch(x, y) {
+                if (this.isRevealed) return;
+                this.ctx.globalCompositeOperation = 'destination-out';
+                this.ctx.beginPath();
+                this.ctx.arc(x, y, 26, 0, Math.PI * 2);
+                this.ctx.fill();
+
+                this.strokeCount++;
+                if (this.strokeCount % 8 === 0) {
+                    this.checkRevealProgress();
+                }
+            }
+
+            checkRevealProgress() {
+                if (this.isRevealed) return;
+                try {
+                    const imgData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+                    const pixels = imgData.data;
+                    let transparentPixels = 0;
+                    const step = 32;
+                    const totalSamples = Math.floor(pixels.length / step);
+
+                    for (let i = 3; i < pixels.length; i += step) {
+                        if (pixels[i] < 128) transparentPixels++;
+                    }
+
+                    if (totalSamples > 0 && transparentPixels / totalSamples > 0.42) {
+                        this.reveal();
+                    }
+                } catch (err) {
+                    if (this.strokeCount > 45) this.reveal();
+                }
+            }
+
+            reveal(withBurst = true) {
+                if (this.isRevealed) return;
+                this.isRevealed = true;
+                this.canvas.classList.add('revealed');
+                if (withBurst) {
+                    const rect = this.wrapper.getBoundingClientRect();
+                    triggerGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                }
+            }
+
+            bindEvents() {
+                const start = (e) => {
+                    this.isDrawing = true;
+                    const pos = this.getPos(e);
+                    this.scratch(pos.x, pos.y);
+                };
+                const move = (e) => {
+                    if (!this.isDrawing || this.isRevealed) return;
+                    if (e.cancelable) e.preventDefault();
+                    const pos = this.getPos(e);
+                    this.scratch(pos.x, pos.y);
+                };
+                const end = () => {
+                    this.isDrawing = false;
+                };
+
+                this.canvas.addEventListener('mousedown', start);
+                this.canvas.addEventListener('mousemove', move);
+                window.addEventListener('mouseup', end);
+
+                this.canvas.addEventListener('touchstart', start, { passive: false });
+                this.canvas.addEventListener('touchmove', move, { passive: false });
+                window.addEventListener('touchend', end);
+            }
+        }
+
+        // =========================================================
+        // 4. SCROLL-TRIGGERED REVEAL, COUNTDOWN & ICS CALENDAR
+        // =========================================================
+        function initScrollObservers() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-up, .draw-line').forEach(el => observer.observe(el));
+        }
+
+        function updateCountdown() {
+            // Target: 24th Jan 2027, 2:00 PM IST (+05:30)
+            const weddingDate = new Date('2027-01-24T14:00:00+05:30').getTime();
+            const now = Date.now();
+            const diff = Math.max(0, weddingDate - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+
+            if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBanner');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 3200);
+        }
+
+        function downloadWeddingICS() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Milani Family//Karina & Yogesh Wedding//EN',
+                'BEGIN:VEVENT',
+                'DTSTART:20270124T083000Z',
+                'DTEND:20270124T173000Z',
+                'SUMMARY:Royal Wedding: Karina Milani & Yogesh Goyal',
+                'DESCRIPTION:With the heavenly blessings of Late. Shri Narayandas Aasandas Milani and Smt. Devibai Narayandas Milani. The Wedding Vows at 2PM onwards followed by The Forever Party at 8:30 PM.',
+                'LOCATION:Hotel Ashoka Resort, Ellora, Chh. Sambhaji Nagar',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Karina_and_Yogesh_Wedding_2027.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('✨ Royal Wedding Calendar Event Saved');
+        }
+
+        // =========================================================
+        // 5. INITIALIZATION ON WINDOW LOAD
+        // =========================================================
+        window.onload = function () {
+            // Initialize gold-foil scratch cards
+            document.querySelectorAll('.scratch-wrapper').forEach(wrapper => {
+                scratchInstances.push(new GoldScratchCard(wrapper));
+            });
+
+            // Re-render unrevealed canvases on resize
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    scratchInstances.forEach(card => card.initCanvas());
+                }, 200);
+            });
+
+            // Reveal Gold Foil button handler
+            const revealAllBtn = document.getElementById('revealAllBtn');
+            if (revealAllBtn) {
+                revealAllBtn.addEventListener('click', () => {
+                    scratchInstances.forEach((card, idx) => {
+                        setTimeout(() => card.reveal(idx === 0), idx * 120);
+                    });
+                    showToast('✨ Royal Gold Foil Unveiled');
+                });
+            }
+
+            // Calendar download buttons
+            const headerIcsBtn = document.getElementById('headerIcsBtn');
+            if (headerIcsBtn) {
+                headerIcsBtn.addEventListener('click', downloadWeddingICS);
+            }
+            const footerIcsBtn = document.getElementById('footerIcsBtn');
+            if (footerIcsBtn) {
+                footerIcsBtn.addEventListener('click', downloadWeddingICS);
+            }
+
+            // Shower Blessings & Love button
+            let blessingCount = 108;
+            const blessingsBtn = document.getElementById('showerBlessingsBtn');
+            if (blessingsBtn) {
+                blessingsBtn.addEventListener('click', () => {
+                    blessingCount++;
+                    const countEl = document.getElementById('blessingCount');
+                    if (countEl) countEl.textContent = blessingCount;
+                    const rect = blessingsBtn.getBoundingClientRect();
+                    triggerGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                    showToast('💛 Thank You for Showering Your Blessings!');
+                });
+            }
+
+            // Start scroll observers, countdown & ambient animation loop
+            initScrollObservers();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            animateAmbient();
+        };
+    </script>
+</body>
+</html>
